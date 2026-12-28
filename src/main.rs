@@ -225,7 +225,7 @@ fn handle_update(binary_only: bool, image_only: bool, yes: bool) {
             println!("[RustyYOLO] Updating binary...");
             match update::update_binary(yes) {
                 Ok(status) => {
-                    if status.updated() {
+                    if status.is_updated() {
                         println!(
                             "[RustyYOLO] Binary updated successfully to version {}",
                             status.version()

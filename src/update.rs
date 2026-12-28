@@ -78,7 +78,7 @@ pub fn detect_installation_method() -> InstallMethod {
 /// Update the binary using `self_update`
 /// Note: This function should only be called for manual installations.
 /// Homebrew installations should be handled by the caller (main.rs).
-pub fn update_binary(skip_confirm: bool) -> Result<self_update::Status, Box<dyn Error>> {
+pub fn update_binary(skip_confirm: bool) -> Result<self_update::VersionStatus, Box<dyn Error>> {
     let current_version = env!("CARGO_PKG_VERSION");
 
     if !skip_confirm {
