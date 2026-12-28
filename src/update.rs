@@ -130,7 +130,7 @@ mod tests {
         // but it's useful to test the API integration
         match result {
             Ok(version) => {
-                assert!(!version.is_empty());
+                assert_ne!(version, "");
                 println!("Latest version: {version}");
             }
             Err(e) => {
