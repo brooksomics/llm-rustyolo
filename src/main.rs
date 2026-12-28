@@ -214,18 +214,17 @@ fn handle_update(binary_only: bool, image_only: bool, yes: bool) {
                 eprintln!("[RustyYOLO] To update the Docker image, run:");
                 eprintln!("[RustyYOLO]   rustyolo update --image");
                 std::process::exit(1);
-            } else {
-                // User ran 'rustyolo update', skip binary with a reminder
-                println!("[RustyYOLO] ℹ️  Skipping binary update (managed by Homebrew).");
-                println!("[RustyYOLO] To update the CLI binary, run: brew upgrade rustyolo");
-                println!();
             }
+            // User ran 'rustyolo update', skip binary with a reminder
+            println!("[RustyYOLO] ℹ️  Skipping binary update (managed by Homebrew).");
+            println!("[RustyYOLO] To update the CLI binary, run: brew upgrade rustyolo");
+            println!();
         } else {
             // Manual installation - proceed with binary update
             println!("[RustyYOLO] Updating binary...");
             match update::update_binary(yes) {
                 Ok(status) => {
-                    if status.updated() {
+                    if status.is_updated() {
                         println!(
                             "[RustyYOLO] Binary updated successfully to version {}",
                             status.version()
